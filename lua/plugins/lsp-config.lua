@@ -199,8 +199,15 @@ return {
 			-- vhdl (vhdl_ls)
 			vim.lsp.config("vhdl_ls", {
 				capabilities = capabilities,
+				workspace_required = true,
 			})
 			vim.lsp.enable("vhdl_ls")
+
+      -- texlab
+			vim.lsp.config("texlab", {
+				capabilities = capabilities,
+			})
+			vim.lsp.enable("texlab")
 
 			-- General Keybinds
 			vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "Hover over" })

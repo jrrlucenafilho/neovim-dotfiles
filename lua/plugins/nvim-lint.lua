@@ -20,6 +20,7 @@ return {
 			cpp = { "clangtidy" }, -- Complementing cppcheck
 			lua = { "selene" },
 			vhdl = { "vsg" },
+			latex = { "vale" },
 		}
 
 		-- Autocmd for linting

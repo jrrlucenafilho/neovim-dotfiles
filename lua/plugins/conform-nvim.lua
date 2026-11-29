@@ -11,6 +11,7 @@ return {
 			-- Formatters by filetype go here
 			formatters_by_ft = {
 				vhdl = { "vsg" },
+				latex = { "tex-fmt" },
 			},
 		})
 
