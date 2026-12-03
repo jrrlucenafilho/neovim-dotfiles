@@ -71,7 +71,7 @@ return {
 					},
 					virtualtext = {
 						-- char = "■", -- character used for virtualtext
-						char = "⬤",
+						char = "●",
 						position = "after", -- "eol"|"before"|"after"
 						hl_mode = "foreground", -- "background"|"foreground"
 					},
