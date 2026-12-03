@@ -1,7 +1,7 @@
 -- Local and cloud LLM models
 return {
 	"olimorris/codecompanion.nvim",
-	version = "^19.0.0", -- Tagging because plugin can have breaking changes
+	version = "^20.0.0", -- Tagging because plugin can have breaking changes
 	dependencies = {
 		{ "nvim-lua/plenary.nvim", branch = "master" },
 		"nvim-treesitter/nvim-treesitter",
@@ -82,8 +82,8 @@ return {
 						return require("codecompanion.adapters").extend("opencode", {
 							defaults = {
 								session_config_options = {
-									model = "deepseek/deepseek v4.1 flash 1017",
-									thought_level = "high",
+									model = "DeepSeek / DeepSeek V4.1 Flash 1017",
+									thought_level = "Default",
 								},
 							},
 						})

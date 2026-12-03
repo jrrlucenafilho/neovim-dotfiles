@@ -1,7 +1,7 @@
 -- Scrollbar, duh
 return {
 	"petertriho/nvim-scrollbar",
-	branch = "refactor/v2", -- TODO: Remove this once it comes to main
+	branch = "main",
 	dependencies = {
 		"kevinhwang91/nvim-hlslens",
 		"lewis6991/gitsigns.nvim",
