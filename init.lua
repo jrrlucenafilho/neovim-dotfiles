@@ -33,6 +33,9 @@ require("utils.new-notebook")
 -- Load logger helper function for copilot.lua
 require("utils.logger").setup()
 
+-- Drop transient plugin buffers before writing a session / quitting
+require("utils.clean-buffers-on-exit").setup()
+
 -- Lazy config
 require("lazy").setup("plugins")
 
