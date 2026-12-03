@@ -7,7 +7,7 @@ opts:
   auto_submit: true
   adapter:
     name: opencode
-    model: opencode/DeepSeek V4.1 Flash Free
+    model: OpenCode / DeepSeek V4.1 Flash Free
 ---
 
 ## system
