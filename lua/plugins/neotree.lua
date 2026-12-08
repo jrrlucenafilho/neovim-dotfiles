@@ -155,6 +155,41 @@ return {
 		vim.keymap.set("n", "<leader>cf", "<cmd>Neotree reveal<cr>", { desc = "Open Neo-tree in current file" })
 
 		----- [[ Autocmds ]] -----
+		-- Sessions store neo-tree's window as a plain listed buffer named
+		-- "neo-tree filesystem [N]" (without the neo_tree_source variable), so
+		-- bufferline renders it as a normal tab instead of the tree panel.
+		-- Drop those restored stubs and put the real tree back on the left.
+		vim.api.nvim_create_autocmd("SessionLoadPost", {
+			group = vim.api.nvim_create_augroup("NeotreeSessionRestore", { clear = true }),
+			callback = function()
+				local restored = {}
+				for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+					local name = vim.fn.bufname(buf)
+					if name:find("neo%-tree [^ ]+ %[%d+]") then
+						local has_source = pcall(vim.api.nvim_buf_get_var, buf, "neo_tree_source")
+						if not has_source then
+							table.insert(restored, buf)
+						end
+					end
+				end
+
+				if #restored == 0 then
+					return
+				end
+
+				for _, buf in ipairs(restored) do
+					pcall(vim.api.nvim_buf_delete, buf, { force = true })
+				end
+
+				-- "show" opens the tree without moving focus to it.
+				vim.schedule(function()
+					if vim.fn.exists(":Neotree") == 2 then
+						pcall(vim.cmd, "Neotree show left")
+					end
+				end)
+			end,
+		})
+
 		-- Buffers opened before neo-tree existed don't trigger BufAdd, so sync
 		-- the opened-buffer list when the tree is first shown.
 		vim.api.nvim_create_autocmd("FileType", {

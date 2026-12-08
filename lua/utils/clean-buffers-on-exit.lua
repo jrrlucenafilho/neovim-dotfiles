@@ -1,7 +1,7 @@
--- Delete transient plugin buffers (neo-tree, CodeCompanion, ...) before Neovim
+-- Delete transient plugin buffers (CodeCompanion, Outline, ...) before Neovim
 -- quits. Session managers write the current windows/buffers to a session on
 -- VimLeavePre, so if these are still around they are recreated on the next
--- start (e.g. "neo-tree filesystem [1]", "✨ [CodeCompanion]  ...").
+-- start (e.g. "✨ [CodeCompanion]  ...").
 --
 -- This has no dependency on persistence.nvim: it only uses vanilla Neovim
 -- events. setup() is called from init.lua before lazy.nvim loads any plugin,
@@ -11,6 +11,11 @@
 -- :restart is a special case: it calls :mksession *before* running the normal
 -- exit path, so VimLeavePre (and this cleanup) runs too late to affect the
 -- session it restores. Use M.restart() instead of :restart directly.
+--
+-- Neo-tree is deliberately NOT in the list below. A session stores its window
+-- as a plain listed buffer ("neo-tree filesystem [N]") which bufferline then
+-- shows as a normal tab instead of the tree panel. Rather than dropping the
+-- tree, neotree.lua reopens it in its left window after SessionLoadPost.
 --
 -- To clean another plugin's buffers, add an entry to M.buffers below. An entry
 -- matches a buffer when either its `filetype` or its `name` (Lua pattern) hits.
@@ -24,7 +29,6 @@ local M = {}
 
 ---@type CleanBufferMatcher[]
 M.buffers = {
-	{ desc = "Neo-tree", filetype = "neo-tree", name = "neo%-tree" },
 	{ desc = "CodeCompanion", filetype = "codecompanion", name = "CodeCompanion" },
 	{ desc = "Outline", filetype = "Outline", name = "OUTLINE" },
 	{ desc = "Trouble", filetype = "trouble" },
