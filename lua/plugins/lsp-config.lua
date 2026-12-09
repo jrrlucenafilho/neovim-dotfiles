@@ -203,11 +203,33 @@ return {
 			})
 			vim.lsp.enable("vhdl_ls")
 
-      -- texlab
+			-- texlab
 			vim.lsp.config("texlab", {
 				capabilities = capabilities,
 			})
 			vim.lsp.enable("texlab")
+
+			-- Qml (qmlls)
+      -- Using my own version ftom Quickshell installation, not Mason's
+			-- The binary ships with qt6-declarative, but Arch only exposes it as
+			-- `qmlls6` in PATH (`/usr/lib/qt6/bin/qmlls` is not in PATH).
+			vim.lsp.config("qmlls", {
+				capabilities = capabilities,
+				cmd = { "qmlls6" },
+				-- Upstream only roots on `.git`, which leaves standalone Qt
+				-- projects without a project root (and thus single-file mode).
+				-- Qt projects use `*.qmlproject` files, so match any ancestor
+				-- containing one. Note: marker order wins over proximity.
+				root_markers = {
+					function(name)
+						return name:match("%.qmlproject$") ~= nil
+					end,
+					"CMakeLists.txt",
+					".qmlls.ini",
+					".git",
+				},
+			})
+			vim.lsp.enable("qmlls")
 
 			-- General Keybinds
 			vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "Hover over" })
