@@ -7,7 +7,7 @@ return {
 			function()
 				require("treesj").toggle()
 			end,
-			desc = "Toggle split/join",
+			desc = "Toggle split/join blocks with treesitter",
 		},
 	},
 	dependencies = { "nvim-treesitter/nvim-treesitter" }, -- if you install parsers with `nvim-treesitter`
