@@ -18,7 +18,7 @@ return {
 			-- Window position ("N%" = fraction of available space, integer = absolute columns/rows)
 			position = {
 				x = "50%", -- horizontal: "0%" = left, "50%" = center, "100%" = right
-				y = "70%", -- vertical:   "0%" = top,  "50%" = center, "100%" = bottom
+				y = "85%", -- vertical:   "0%" = top,  "50%" = center, "100%" = bottom
 			},
 
 			-- Border style for the floating window
